@@ -1,0 +1,38 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('targets', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('created_by');
+            $table->foreignId('baseline_id')->nullable();
+            $table->foreignId('unit_id')->nullable();
+            $table->foreignId('goal_id')->nullable();
+            $table->foreignId('priority_area_id')->nullable();
+            $table->text('type')->nullable();
+            $table->text('name');
+            $table->enum('status', ['active', 'inactive'])->default('active');
+            $table->string('value');
+            $table->year('year');
+
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('targets');
+    }
+};

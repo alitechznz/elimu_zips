@@ -1,0 +1,188 @@
+openapi: 3.0.3
+info:
+  title: Zanzibar Integrated Planning System (ZiPS) - Projects API
+  description: >
+    Official API for accessing Government of Zanzibar project data
+    from ZiPS. OAuth2 Client Credentials Grant required.
+  version: "1.0.0"
+
+servers:
+  - url: https://zips.planningznz.go.tz/api/v1
+
+security:
+  - oauth2: []
+
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://zips.planningznz.go.tz/oauth/token
+          scopes:
+            projects.read: Read project data
+            projects.dashboard: Access dashboard summaries
+
+  schemas:
+    Project:
+      type: object
+      properties:
+        project_code:
+          type: string
+        project_name:
+          type: string
+        project_type:
+          type: string
+        implementing_ministry:
+          type: string
+        budget_planned:
+          type: number
+        budget_spent:
+          type: number
+        implementation_percentage:
+          type: integer
+        project_status:
+          type: string
+        project_value_category:
+          type: string
+        region:
+          type: string
+        district:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+
+paths:
+
+  /projects:
+    get:
+      summary: Get list of projects (institution-specific)
+      security:
+        - oauth2:
+            - projects.read
+      responses:
+        "200":
+          description: List of projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+
+  /projects/dashboard:
+    get:
+      summary: Project dashboard summary
+      security:
+        - oauth2:
+            - projects.dashboard
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total_projects:
+                    type: integer
+                  ongoing:
+                    type: integer
+                  completed:
+                    type: integer
+                  not_started:
+                    type: integer
+                  total_budget_planned:
+                    type: number
+                  total_budget_spent:
+                    type: number
+                  above_1b:
+                    type: integer
+                  below_1b:
+                    type: integer
+
+  /projects/by-ministry:
+    get:
+      summary: Projects grouped by ministry
+      security:
+        - oauth2:
+            - projects.read
+      responses:
+        "200":
+          description: Projects by ministry
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    ministry:
+                      type: string
+                    total_projects:
+                      type: integer
+                    ongoing:
+                      type: integer
+                    completed:
+                      type: integer
+                    not_started:
+                      type: integer
+
+  /projects/large:
+    get:
+      summary: Projects with value >= 1 Billion TZS
+      security:
+        - oauth2:
+            - projects.read
+      responses:
+        "200":
+          description: Large projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+
+  /projects/small:
+    get:
+      summary: Projects with value < 1 Billion TZS
+      security:
+        - oauth2:
+            - projects.read
+      responses:
+        "200":
+          description: Small projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+
+  /projects/map:
+    get:
+      summary: Projects map view
+      security:
+        - oauth2:
+            - projects.read
+      responses:
+        "200":
+          description: Map data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    project_name:
+                      type: string
+                    latitude:
+                      type: number
+                    longitude:
+                      type: number
+                    project_status:
+                      type: string
