@@ -97,6 +97,169 @@
             }
         }
     </style>
+    <style>
+    :root{
+        --brand: #1C86A5;
+        --brand-dark: #166e86;   /* hover/darker */
+        --brand-soft: rgba(28,134,165,.12);
+        --white: #ffffff;
+    }
+
+    /* =======================
+        TOP HEADER
+    ======================= */
+    .page-header,
+    .page-header .header-wrapper{
+        background: var(--white) !important; /* we keep white header background */
+    }
+
+    /* Force header title text to brand */
+    .page-header .left-menu-header h5,
+    .page-header .left-menu-header h5.text-primary{
+        color: var(--brand) !important;
+    }
+
+    /* icons/badges in header */
+    .page-header .badge-primary{
+        background: var(--brand) !important;
+    }
+    .page-header .notification-box svg,
+    .page-header .mode svg,
+    .page-header .serchbox svg{
+        color: var(--brand) !important;
+        fill: var(--brand) !important;
+    }
+
+    /* =======================
+        SIDEBAR BACKGROUND
+    ======================= */
+    .sidebar-wrapper,
+    .sidebar-main,
+    .sidebar-wrapper .logo-wrapper,
+    .sidebar-wrapper .logo-icon-wrapper{
+        background: var(--brand) !important;
+    }
+
+    /* Sidebar text + icons */
+    .sidebar-wrapper .sidebar-link,
+    .sidebar-wrapper .sidebar-title,
+    .sidebar-wrapper .sidebar-submenu li a,
+    .sidebar-wrapper .sidebar-main-title h6,
+    .sidebar-wrapper .pin-title h6{
+        color: #fff !important;
+    }
+
+    .sidebar-wrapper .sidebar-link svg,
+    .sidebar-wrapper .sidebar-link i{
+        stroke: #fff !important;
+        color: #fff !important;
+    }
+
+    /* =======================
+        ACTIVE + HOVER STATES
+    ======================= */
+    /* Active item background (instead of that #E1E5F9) */
+    .active-menu,
+    .sidebar-wrapper .sidebar-list.bg-active,
+    .sidebar-wrapper a.bg-active{
+        background: rgba(255,255,255,.18) !important;
+        border-radius: 10px !important;
+    }
+
+    /* Hover */
+    .sidebar-wrapper .sidebar-list > a:hover,
+    .sidebar-wrapper .sidebar-submenu li a:hover{
+        background: rgba(255,255,255,.14) !important;
+        border-radius: 10px !important;
+    }
+
+    /* Optional: make submenu open item more visible */
+    .sidebar-wrapper .sidebar-submenu li a.bg-active{
+        background: rgba(255,255,255,.22) !important;
+    }
+
+    /* =======================
+        BUTTONS (GLOBAL)
+    ======================= */
+    .btn-primary,
+    .badge-primary,
+    .bg-primary,
+    .text-primary{
+        /* NOTE: text-primary is handled above for header title.
+           If you want keep default .text-primary elsewhere, remove this line */
+    }
+
+    .btn-primary{
+        background: var(--brand) !important;
+        border-color: var(--brand) !important;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus{
+        background: var(--brand-dark) !important;
+        border-color: var(--brand-dark) !important;
+    }
+
+    /* If you have custom action buttons inside sidebar */
+    .toggle-sidebar svg.sidebar-toggle{
+        stroke: var(--brand) !important;
+    }
+
+    /* =======================
+   SIDEBAR SECTION TITLES (REMOVE BLACK)
+======================= */
+.sidebar-wrapper .sidebar-main-title,
+.sidebar-wrapper .sidebar-main-title > div,
+.sidebar-wrapper .sidebar-main-title h6,
+.sidebar-wrapper .pin-title,
+.sidebar-wrapper .pin-title h6{
+    background: transparent !important;     /* ondoka black */
+    color: #fff !important;                 /* white strong */
+    font-weight: 800 !important;            /* strong */
+    letter-spacing: .4px;
+}
+
+/* baadhi ya templates huwa zinaweka "chip" background kwenye h6 */
+.sidebar-wrapper .sidebar-main-title h6,
+.sidebar-wrapper .pin-title h6{
+    padding: 10px 14px !important;
+    margin: 10px 10px 6px !important;
+    border-radius: 10px !important;
+    background: rgba(255,255,255,.12) !important;  /* inaonekana nice juu ya teal */
+}
+
+/* ensure ALL sidebar text links are white strong */
+.sidebar-wrapper .sidebar-links a,
+.sidebar-wrapper .sidebar-link span,
+.sidebar-wrapper .sidebar-submenu li a{
+    color: #fff !important;
+    font-weight: 600 !important;
+    opacity: .98;
+}
+
+/* icons also white */
+.sidebar-wrapper svg,
+.sidebar-wrapper i,
+.sidebar-wrapper .stroke-icon,
+.sidebar-wrapper .fill-icon{
+    color: #fff !important;
+    stroke: #fff !important;
+    fill: #fff !important;
+}
+
+/* active / hover (optional nicer) */
+.sidebar-wrapper .sidebar-list.active-menu,
+.sidebar-wrapper .sidebar-list.bg-active,
+.sidebar-wrapper a.bg-active{
+    background: rgba(255,255,255,.18) !important;
+    border-radius: 12px !important;
+}
+.sidebar-wrapper .sidebar-list > a:hover,
+.sidebar-wrapper .sidebar-submenu li a:hover{
+    background: rgba(255,255,255,.14) !important;
+    border-radius: 12px !important;
+}
+</style>
 
     @stack('styles')
     @livewireStyles
@@ -149,7 +312,7 @@
                 <div class="container-fluid">
                     <div class="row">
                         <div class="col-md-6 p-0 footer-copyright">
-                            <p class="mb-0">Copyright {{ date('Y') }} © Zanzibar Planning Commission ZPC</p>
+                            <p class="mb-0">Copyright {{ date('Y') }} © Ministry of Education and Vocational Training Zanzibar (MoEZ)</p>
                         </div>
                         <div class="col-md-6 p-0">
                             <p class="heart mb-0">v 1.0.0</p>

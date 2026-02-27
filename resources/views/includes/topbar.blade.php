@@ -20,7 +20,7 @@
         <div class="left-header col-xxl-5 col-xl-6 col-md-4 col-auto box-col-6 p-0 bg-white">
             <div class="left-menu-header px-3">
                 <h5 class="mb-0 fw-bold text-primary">
-                    ZANZIBAR INTEGRATED PLANNING SYSTEM (ZiPS)
+                    Zanzibar Education Sector Planning, Monitoring and Evaluation System (PM&E)
                 </h5>
             </div>
         </div>

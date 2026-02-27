@@ -27,11 +27,13 @@ class MinistryComponent extends Component
     {
         $this->validate([
             'name' => 'required',
-            'code' => 'required',
             'phone' => 'required|digits:10|numeric',
             'address' => 'required|max:3000',
-            'vote_number' => 'required',
+
         ]);
+
+        $this->code = "MIN-" . rand(1000, 9999);
+        $this->vote_number = "VOTE-" . rand(1000, 9999);
 
         Ministry::updateOrCreate(['id' => $this->ministry_id], [
             'name' => $this->name,
@@ -58,7 +60,7 @@ class MinistryComponent extends Component
         ]);
 
 
-        $this->dispatch('swal:info', title: $this->ministry_id ? 'Ministry Updated.' : 'Ministry Created');
+        $this->dispatch('swal:info', title: $this->ministry_id ? 'Department Updated.' : 'Department Created');
 
         $this->resetField();
 
@@ -92,7 +94,7 @@ class MinistryComponent extends Component
     public function destroy()
     {
         $this->delete_confirm->delete();
-        $this->dispatch('swal:info', title: 'Ministry Deleted');
+        $this->dispatch('swal:info', title: 'Department Deleted');
     }
 
     private function resetField()

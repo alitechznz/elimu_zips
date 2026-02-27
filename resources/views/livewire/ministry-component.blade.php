@@ -14,7 +14,7 @@
         <div class="page-title">
             <div class="row">
                 <div class="col-sm-6 p-0">
-                    <h3>Manage Ministry </h3>
+                    <h3>Manage Departments </h3>
                 </div>
                 {{-- <div class="col-sm-6 p-0">
                     <ol class="breadcrumb">
@@ -46,7 +46,7 @@
                         data-bs-target="#modal-ministry" wire:click='create'
                      ><i class="fa fa-plus"></i> Add New </a>
                         @endcan
-                      
+
                     </div>
 
                 </div>
@@ -56,7 +56,7 @@
                     <thead class="table-light">
                     <tr class="text-capitalize">
                         <th scope="col">SN
-                        <th scope="col">Ministry_Name
+                        <th scope="col">Department_Name
                         <th scope="col">Short_Name
                         <th scope="col">Phone
                         <th scope="col">Email
@@ -73,7 +73,7 @@
                             <td>{{ $ministry->phone }}</td>
                             <td>{{ $ministry->email }}</td>
                             <td>{{ $ministry->address }}</td>
-                        
+
 
                                  {{-- ACTIONS --}}
                                 <td class="text-center">
@@ -122,7 +122,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="text-danger text-center"> No Ministry Found</td>
+                            <td colspan="8" class="text-danger text-center"> No Department Found</td>
                         </tr>
                     @endforelse
                     </tbody>
@@ -141,15 +141,15 @@
                             Update
                         @else
                             Add
-                        @endif Ministry</h2>
+                        @endif Department</h2>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <div class="row">
                         <div class="mb-4 col-md-6 col-sm-6 col-lg-6">
-                            <label for="name">Ministry Name <span class="text-danger">*</span></label>
+                            <label for="name">Department Name <span class="text-danger">*</span></label>
                             <input type="text" wire:model="name"
-                                   class="form-control @error("name") is-invalid @enderror" id="name" placeholder="Enter Ministry Name">
+                                   class="form-control @error("name") is-invalid @enderror" id="name" placeholder="Enter Department Name">
                             @error("name")
                             <div class="invalid-feedback">
                                 {{ $message }}
@@ -170,7 +170,7 @@
                         </div>
 
 
-                        <div class="mb-4 col-md-6 col-sm-6 col-lg-6">
+                        {{-- <div class="mb-4 col-md-6 col-sm-6 col-lg-6">
                             <label for="awamu">Code Number <span class="text-danger">*</span></label>
                             <input type="text" wire:model="code"
                                    class="form-control @error('code') is-invalid @enderror" id="code" placeholder="Enter Code Number">
@@ -179,9 +179,9 @@
                                 {{ $message }}
                             </div>
                             @enderror
-                        </div>
+                        </div> --}}
 
-                        <div class="mb-4 col-md-6 col-sm-6 col-lg-6">
+                        {{-- <div class="mb-4 col-md-6 col-sm-6 col-lg-6">
                             <label for="awamu">Vote Number <span class="text-danger">*</span></label>
                             <input type="text" wire:model="vote_number"
                                    class="form-control @error("vote_number") is-invalid @enderror" id="vote_number" placeholder="Enter Vote Number">
@@ -190,11 +190,11 @@
                                 {{ $message }}
                             </div>
                             @enderror
-                        </div>
+                        </div> --}}
 
 
                         <div class="mb-4 col-md-6 col-sm-6 col-lg-6">
-                            <label for="phone">Phone <span class="text-danger">*</span></label>
+                            <label for="phone">Contact Phone Number <span class="text-danger">*</span></label>
                             <input type="number" wire:model="phone"
                                    class="form-control @error("phone") is-invalid @enderror" id="phone" placeholder="Enter Phone Number" pattern="\d{10}" title="Phone number must be exactly 10 digits.">
                             @error("phone")
@@ -245,9 +245,9 @@
                             <button type="button" class="btn btn-danger text-gray-600 ms-auto" data-bs-dismiss="modal">
                                 Close
                             </button>
-                            
+
                             <button type="button" wire:click.prevent="store" class="{{ $update ? 'btn btn-success' : 'btn btn-primary' }}">  {{ $update ? 'Update' : 'Add' }}</button>
-                          
+
                         </div>
                     </div>
                 </div>

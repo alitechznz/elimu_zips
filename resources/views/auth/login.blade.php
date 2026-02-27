@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Login — ZiPS</title>
+    <title>Login — PM&E</title>
 
     <link rel="icon" href="{{ asset('logo/logo.png') }}">
     <link href="{{ asset('assets/css/bootstrap.min.css') }}" rel="stylesheet">
@@ -15,7 +15,7 @@
 
     <style>
         body {
-            background: #003f7f;
+            background: #1C86A5;
             /* background: #1167b1; */
             font-family: "Inter", "Segoe UI", system-ui, sans-serif;
         }
@@ -278,9 +278,9 @@
             <!-- ===== FORM ===== -->
             <div class="auth-form">
                 <div class="auth-logo">
-                    <img src="{{ asset('logo/zpc.png') }}">
+                    <img src="{{ asset('logo/logo-icon.png') }}">
                     <div>
-                        <div class="auth-title">Zanzibar Integrated Planning System</div>
+                        <div class="auth-title">Zanzibar Education Sector Planning, Monitoring and Evaluation System (PM&E)</div>
                         <div class="auth-sub">Sign in to continue</div>
                     </div>
                 </div>
@@ -345,8 +345,8 @@
 
                 <div class="auth-footer">
                     Technical support:
-                    <a href="mailto:zpc@planningznz.go.tz">zpc@planningznz.go.tz</a><br>
-                    © {{ date('Y') }} ZPC — ZiPS v1.0.0
+                    <a href="mailto:zpc@planningznz.go.tz">pme@moez.go.tz</a><br>
+                    © {{ date('Y') }} MoEZ — PM&E v1.0.0
                 </div>
             </div>
 
@@ -367,7 +367,7 @@
             // Check if account is LOCKED (not just general errors)
             let isAccountLocked = false;
             const alertText = document.querySelector('.alert-danger');
-            
+
             if (alertText) {
                 const text = alertText.textContent.toLowerCase();
                 // Only lock form if it's a LOCK message, not general invalid credentials
@@ -409,7 +409,7 @@
         loginForm.onsubmit = () => {
             // Don't submit if account is locked
             const alertText = document.querySelector('.alert-danger');
-            if (alertText && (alertText.textContent.toLowerCase().includes('temporarily locked') || 
+            if (alertText && (alertText.textContent.toLowerCase().includes('temporarily locked') ||
                               alertText.textContent.toLowerCase().includes('too many failed'))) {
                 return false;
             }

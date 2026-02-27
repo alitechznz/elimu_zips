@@ -4,7 +4,7 @@
     <div class="page-title">
         <div class="row">
             <div class="col-sm-6 p-0">
-                <h3>Manage Sectors</h3>
+                <h3>Manage Sub Sectors</h3>
             </div>
             {{-- <div class="col-sm-6 p-0">
                 <ol class="breadcrumb">
@@ -26,7 +26,7 @@
                 <div class="col-6">
                     <div class="input-group">
                         <input type="search" wire:model.live="search_keyword" class="form-control form-control-sm w-auto"
-                               placeholder="Search sectors...">
+                               placeholder="Search sub sectors...">
                     </div>
                 </div>
                 <div class="col-6">
@@ -35,7 +35,7 @@
                         <a href="#" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modal-sector" wire:click='create'
                         ><i class="fa fa-plus"></i> Add New </a>
                         @endcan
-                      
+
                     </div>
                 </div>
             </div>
@@ -45,14 +45,14 @@
                     <thead class="table-light">
                     <tr class="text-capitalize">
                         <th>SN</th>
-                        <th @click="sortByColumn" class="cursor-pointer select-none">Sector_name <span class="float-end text-secondary">&#8645;</span>
+                        <th @click="sortByColumn" class="cursor-pointer select-none">Sub Sector_name <span class="float-end text-secondary">&#8645;</span>
                         {{-- <th @click="sortByColumn" class="cursor-pointer select-none">Ministry <span class="float-end text-secondary">&#8645;</span> --}}
                         <th @click="sortByColumn" class="cursor-pointer select-none">Status <span class="float-end text-secondary">&#8645;</span>
                         <th width="220">Actions</th>
                     </tr>
                     </thead>
                     <tbody x-ref="tbody">
-                  
+
                     @forelse ($sectors as $sector)
                         <tr>
                             <td>{{ $loop->index + 1 }}</td>
@@ -63,7 +63,7 @@
                                     {{ ucfirst($sector->status) }}
                                 </span>
                             </td>
-                         
+
 
                                  {{-- ACTIONS --}}
                                 <td class="text-center">
@@ -112,7 +112,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="10" class="text-danger text-center"> No Sector Found</td>
+                            <td colspan="10" class="text-danger text-center"> No Sub Sector Found</td>
                         </tr>
                     @endforelse
                     </tbody>
@@ -132,13 +132,13 @@
         <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header" style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); border-radius: 8px 8px 0 0;">
-                    <h2 class="h6 modal-title text-white">@if($update) Update @else Add @endif Sector</h2>
+                    <h2 class="h6 modal-title text-white">@if($update) Update @else Add @endif Sub Sector</h2>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <div  class="row">
                         <div class="mb-4 col-md-12 col-sm-12 col-lg-12">
-                            <label for="name">Sector Name <span class="text-danger">*</span></label>
+                            <label for="name">Sub Sector Name <span class="text-danger">*</span></label>
                             <input type="text" wire:model="name" class="form-control @error("name") is-invalid @enderror" id="name" placeholder="Enter sector name">
                             @error("name")
                             <div class="invalid-feedback">

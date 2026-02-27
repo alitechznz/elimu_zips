@@ -52,33 +52,6 @@
                         </ul>
                     </li>
 
-                    @canany(['view region', 'view district', 'view shehia'])
-                        <li class="sidebar-list">
-                            <i class="fa fa-thumb-tack"></i>
-                            <a class="sidebar-link sidebar-title @if(request()->routeIs('regions')) active @endif" href="javascript:void(0)">
-                                <svg class="stroke-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-maps') }}"></use>
-                                </svg>
-                                <svg class="fill-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#fill-maps') }}"></use>
-                                </svg>
-                                <span >Location</span>
-                            </a>
-                            <ul class="sidebar-submenu">
-                                @can('view region')
-                                    <li><a href="{{ route('regions') }}" @if(request()->routeIs('regions')) class="active" @endif>Region</a></li>
-                                @endcan
-                                @can('view district')
-                                    <li><a href="{{ route('districts') }}">District</a></li>
-                                @endcan
-                                @can('view shehia')
-                                    <li><a href="{{ route('shehias') }}">Shehia</a></li>
-                                @endcan
-                            </ul>
-                        </li>
-                    @endcanany
-
-
 
                     @canany(['view ministry', 'view department', 'view institution', 'view rd committee', 'view municipal council','view screening question', 'view appraisal question', 'view source of finance', 'view zpc calendar', 'view budget form', 'view unit value', 'view financial particular', 'view sector'])
                         <li class="sidebar-main-title">
@@ -97,17 +70,15 @@
                                     <span class="">Basic Setup</span>
                                 </a>
                                 <ul class="sidebar-submenu">
-                                    @can('view screening question')
-                                        <li><a href="{{ route('project-questions') }}">Screening Questions</a></li>
-                                    @endcan
-                                    @can('view appraisal question')
+
+                                    {{-- @can('view appraisal question')
                                         <li><a href="{{ route('appraisal-questions') }}">Appraisal Questions</a></li>
-                                    @endcan
+                                    @endcan --}}
                                     @can('view source of finance')
                                         <li><a href="{{ route('source-financings') }}">Source of Finance</a></li>
                                     @endcan
                                     @can('view zpc calendar')
-                                        <li><a href="{{ route('project-calendars') }}">ZPC Calendar</a></li>
+                                        <li><a href="{{ route('project-calendars') }}">MOEVT Calendar</a></li>
                                     @endcan
                                     @can('view budget form')
                                         <li><a href="{{ route('budget-terms') }}">Financial Year</a></li>
@@ -119,13 +90,16 @@
                                         <li><a href="{{ route('finance-particulars') }}">Financial Particulars</a></li>
                                     @endcan
                                     @can('view sector')
-                                        <li><a href="{{ route('sectors') }}">Sectors</a></li>
+                                        <li><a href="{{ route('sectors') }}">Sub Sectors</a></li>
                                     @endcan
                                     @can('role permission')
                                         <li><a href="{{ route('imageslide') }}">Slide Image(s)</a></li>
                                     @endcan
                                     @can('view sector')
                                         <li><a href="{{ route('sponsors') }}">Development Partner</a></li>
+                                    @endcan
+                                    @can('view screening question')
+                                        <li><a href="{{ route('project-questions') }}">Ibara YA Ilani</a></li>
                                     @endcan
 
                                 </ul>
@@ -141,11 +115,11 @@
                                 <svg class="fill-icon">
                                     <use href="{{ asset('assets/svg/icon-sprite.svg#fill-knowledgebase') }}"></use>
                                 </svg>
-                                <span class="">M<small>DA</small> / L<small>GA</small>'s Setup</span>
+                                <span class="">MOEVT<small> Department</small>/<small></small>Agencies</span>
                             </a>
                             <ul class="sidebar-submenu">
                                 @can('view ministry')
-                                <li><a href="{{ route('ministry') }}">Ministries</a></li>
+                                <li><a href="{{ route('ministry') }}">Departments</a></li>
                                 @endcan
                                 @can('view institution')
                                 <li><a href="{{ route('institutions') }}">Institutions</a></li>
@@ -170,73 +144,42 @@
                         <li class="sidebar-main-title">
                             <div><h6>Plan</h6></div>
                         </li>
-                        @canany(['national long term', 'national short term', 'national middle term'])
-                            <li class="sidebar-list">
-                                <i class="fa fa-thumb-tack"></i>
-                                <a class="sidebar-link sidebar-title link-nav" href="{{ route('national-plan') }}">
-                                    <svg class="stroke-icon">
-                                        <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-task') }}"></use>
-                                    </svg>
-                                    <svg class="fill-icon">
-                                        <use href="{{ asset('assets/svg/icon-sprite.svg#fill-task') }}"></use>
-                                    </svg>
-                                    <span>National Plan</span>
-                                </a>
-                            </li>
-                        @endcanany
-                        @can('regional plan')
-                            <li class="sidebar-list">
-                                <i class="fa fa-thumb-tack"></i>
-                                <a class="sidebar-link sidebar-title link-nav" href="{{ route('regional-plan') }}">
-                                    <svg class="stroke-icon">
-                                        <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-task') }}"></use>
-                                    </svg>
-                                    <svg class="fill-icon">
-                                        <use href="{{ asset('assets/svg/icon-sprite.svg#fill-task') }}"></use>
-                                    </svg>
-                                    <span>Regional Plan</span>
-                                </a>
-                            </li>
-                        @endcan
+
                         @can('international plan')
-                            <li class="sidebar-list">
-                                <i class="fa fa-thumb-tack"></i>
-                                <a class="sidebar-link sidebar-title link-nav" href="{{ route('internation-plan') }}">
-                                    <svg class="stroke-icon">
-                                        <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-task') }}"></use>
-                                    </svg>
-                                    <svg class="fill-icon">
-                                        <use href="{{ asset('assets/svg/icon-sprite.svg#fill-task') }}"></use>
-                                    </svg>
-                                    <span>Internation Plan</span>
-                                </a>
-                            </li>
-                        @endcan
-                    @endcanany
 
-                    @canany(['view concept note', 'view concept note approval', 'view project proposal'])
-                        <li class="sidebar-main-title">
-                            <div><h6>Program Management</h6></div>
-
-                        </li>
                         <li class="sidebar-list">
                             <i class="fa fa-thumb-tack"></i>
-                            <a class="sidebar-link sidebar-title link-nav" href="{{ route('programs') }}">
+                            <a class="sidebar-link sidebar-title link-nav" href="{{ route('regional-plan') }}">
                                 <svg class="stroke-icon">
                                     <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-message') }}"></use>
                                 </svg>
                                 <svg class="fill-icon">
                                     <use href="{{ asset('assets/svg/icon-sprite.svg#fill-message') }}"></use>
                                 </svg>
-                                <span class="">Programs</span>
+                                <span class="">Sector Plan</span>
                             </a>
+                        </li>
+                         {{-- <li class="sidebar-list">
+                            <i class="fa fa-thumb-tack"></i>
+                            <a class="sidebar-link sidebar-title link-nav" href="{{ route('national-plan') }}">
+                                <svg class="stroke-icon">
+                                    <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-message') }}"></use>
+                                </svg>
+                                <svg class="fill-icon">
+                                    <use href="{{ asset('assets/svg/icon-sprite.svg#fill-message') }}"></use>
+                                </svg>
+                                <span class="">National Plan</span>
+                            </a>
+                        </li> --}}
+                        @endcan
                     @endcanany
 
-                    @canany(["view concept note", "view concept note approval", "view project proposal"])
+                    @canany(['view concept note', 'view concept note approval', 'view project proposal'])
                         <li class="sidebar-main-title">
-                            <div><h6>Project Management</h6></div>
+                            <div><h6>Planning Platform</h6></div>
+
                         </li>
-                        @canany(["view concept note", "view concept note approval"])
+                         @canany(["view concept note", "view concept note approval"])
                             <li class="sidebar-list">
                                 <i class="fa fa-thumb-tack"></i>
                                 <a class="sidebar-link sidebar-title" href="javascript:void(0)">
@@ -246,20 +189,50 @@
                                     <svg class="fill-icon">
                                         <use href="{{ asset('assets/svg/icon-sprite.svg#fill-to-do') }}"></use>
                                     </svg>
-                                    <span class="">Concept Notes</span>
+                                    <span class="">MTEF</span>
                                 </a>
                                 <ul class="sidebar-submenu">
                                     @can('view concept note')
-                                    <li><a href="{{ route('concept-note-list') }}">Concept Note List</a></li>
+                                    <li><a href="{{ route('concept-note-list') }}">MTEF List</a></li>
                                     @endcan
                                     @can('view concept note approval')
-                                    <li><a href="{{ route('concept-note-approved')}}">Concept Note Approved</a></li>
+                                    <li><a href="{{ route('concept-note-approved')}}">MTEF Approved</a></li>
+                                    @endcan
+                                    {{-- <li><a href="{{ route('concept-note-screening-list') }}">Screening List</a></li> --}}
+                                    {{-- <li><a href="{{ route('concept-note-decision') }}">Concept Note Decision</a></li> --}}
+                                </ul>
+                            </li>
+
+                             <li class="sidebar-list">
+                                <i class="fa fa-thumb-tack"></i>
+                                <a class="sidebar-link sidebar-title" href="javascript:void(0)">
+                                    <svg class="stroke-icon">
+                                        <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-to-do') }}"></use>
+                                    </svg>
+                                    <svg class="fill-icon">
+                                        <use href="{{ asset('assets/svg/icon-sprite.svg#fill-to-do') }}"></use>
+                                    </svg>
+                                    <span class="">Action Plan</span>
+                                </a>
+                                <ul class="sidebar-submenu">
+                                    @can('view concept note')
+                                    <li><a href="{{ route('concept-note-list') }}">Action Plan List</a></li>
+                                    @endcan
+                                    @can('view concept note approval')
+                                    <li><a href="{{ route('concept-note-approved')}}">Action Plan Approved</a></li>
                                     @endcan
                                     {{-- <li><a href="{{ route('concept-note-screening-list') }}">Screening List</a></li> --}}
                                     {{-- <li><a href="{{ route('concept-note-decision') }}">Concept Note Decision</a></li> --}}
                                 </ul>
                             </li>
                         @endcanany
+                    @endcanany
+
+                    @canany(["view concept note", "view concept note approval", "view project proposal"])
+                        <li class="sidebar-main-title">
+                            <div><h6>M&E Platform</h6></div>
+                        </li>
+
                         @canany(['view project proposal'])
                             <li class="sidebar-list">
                                 <i class="fa fa-thumb-tack"></i>
@@ -271,265 +244,28 @@
                                         <svg class="fill-icon">
                                             <use href="{{ asset('assets/svg/icon-sprite.svg#fill-to-do') }}"></use>
                                         </svg>
-                                        <span class="">Project Proposal</span>
+                                        <span class="">Reporting action Plan</span>
+                                    </a>
+                                @endcan
+
+                            </li>
+                             <li class="sidebar-list">
+                                <i class="fa fa-thumb-tack"></i>
+                                @can('view project proposal')
+                                    <a class="sidebar-link sidebar-title" href="{{ route('proposal-list')}}">
+                                        <svg class="stroke-icon">
+                                            <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-to-do') }}"></use>
+                                        </svg>
+                                        <svg class="fill-icon">
+                                            <use href="{{ asset('assets/svg/icon-sprite.svg#fill-to-do') }}"></use>
+                                        </svg>
+                                        <span class="">Reporting Ilani</span>
                                     </a>
                                 @endcan
 
                             </li>
                         @endcanany
-
-                        @can('request implementation')
-                        <li class="sidebar-list">
-                            <i class="fa fa-thumb-tack"></i>
-                            <a class="sidebar-link sidebar-title" href="javascript:void(0)">
-                                <svg class="stroke-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-to-do') }}"></use>
-                                </svg>
-                                <svg class="fill-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#fill-to-do') }}"></use>
-                                </svg>
-                                <span class="">Implementation</span>
-                            </a>
-                            <ul class="sidebar-submenu">
-                                <li><a href="{{ route('view-request-implementations') }}">Domestic Financing</a></li>
-                                <li><a href="{{ route('implementation-requests-donor') }}">External Financing</a></li>
-                            </ul>
-
-                        </li>
-                        @endcan
-                        <li class="sidebar-list">
-                            <i class="fa fa-thumb-tack"></i>
-                            <a class="sidebar-link sidebar-title" href="javascript:void(0)">
-                                <svg class="stroke-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-task') }}"></use>
-                                </svg>
-                                <svg class="fill-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#fill-layout') }}"></use>
-                                </svg>
-                                <span class="">Projects</span>
-                            </a>
-                            <ul class="sidebar-submenu">
-                                <li><a href="{{ route('project-list') }}">Project list</a></li>
-                                <li><a href="{{ route('off-budget') }}">OFF Budget</a></li>
-                                {{-- <li><a href="{{ route('lga-project-concept-note') }}">LGA's Concept Note</a></li>
-                                <li><a href="{{ route('lga-approve-list') }}">Approve List</a></li> --}}
-                                <li><a href="{{ route('projects.ppp') }}">PPP Projects</a></li>
-                                <li><a href="{{ route('projects.investment') }}">Investment Projects</a></li>
-                                <li><a href="{{ route('projects.wabunge') }}">Wabunge & Wawakilishi Projects</a></li>
-                                <li><a href="{{ route('projects.ngo') }}">NGO Projects</a></li>
-
-                                <li><a href="{{ route('lga-challeges') }}">LGA's Challenge</a></li>
-                            </ul>
-                        </li>
-
                     @endcanany
-
-{{--                        @canany(['view region', 'view district', 'view shehia'])--}}
-{{--                            <li class="sidebar-list">--}}
-{{--                                <i class="fa fa-thumb-tack"></i>--}}
-{{--                                <a class="sidebar-link sidebar-title @if(request()->routeIs('regions')) active @endif" href="javascript:void(0)">--}}
-{{--                                    <svg class="stroke-icon">--}}
-{{--                                        <use href="../assets/svg/icon-sprite.svg#stroke-maps"></use>--}}
-{{--                                    </svg>--}}
-{{--                                    <svg class="fill-icon">--}}
-{{--                                        <use href="../assets/svg/icon-sprite.svg#fill-maps"></use>--}}
-{{--                                    </svg>--}}
-{{--                                    <span >LGAs Project</span>--}}
-{{--                                </a>--}}
-{{--                                <ul class="sidebar-submenu">--}}
-{{--                                    @can('view region')--}}
-{{--                                        <li><a href="{{ route('lga-challenges') }}" >Add Challenges</a></li>--}}
-{{--                                    @endcan--}}
-{{--                                    @can('view district')--}}
-{{--                                        <li><a href="{{ route('lga-concept-note') }}">Concept Note</a></li>--}}
-{{--                                    @endcan--}}
-{{--                                    @can('view shehia')--}}
-{{--                                        <li><a href="{{ route('lga-project-list') }}">Approval Project</a></li>--}}
-{{--                                    @endcan--}}
-{{--                                </ul>--}}
-{{--                            </li>--}}
-{{--                        @endcanany--}}
-
-
-                    @canany(['view project financial'])
-                    <li class="sidebar-main-title">
-                        <div><h6>Funding Disbursed</h6></div>
-                    </li>
-
-
-                    <li class="sidebar-list"><i class="fa fa-thumb-tack"></i>
-                        <a class="sidebar-link sidebar-title link-nav" href="{{ route('domestic-financings') }}">
-                            <svg class="stroke-icon">
-                                <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-message') }}"></use>
-                            </svg>
-                            <svg class="fill-icon">
-                                <use href="{{ asset('assets/svg/icon-sprite.svg#fill-message') }}"></use>
-                            </svg>
-                            <span class="">Domestic Financing</span>
-                        </a>
-                    </li>
-                    {{-- <li class="sidebar-list"><i class="fa fa-thumb-tack"></i>
-                        <a class="sidebar-link sidebar-title link-nav" href="{{ route('financing-agreements') }}">
-                            <svg class="stroke-icon">
-                                <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-message') }}"></use>
-                            </svg>
-                            <svg class="fill-icon">
-                                <use href="{{ asset('assets/svg/icon-sprite.svg#fill-message') }}"></use>
-                            </svg>
-                            <span class="">Financing Agreement</span>
-                        </a>
-                    </li> --}}
-                    <li class="sidebar-list"><i class="fa fa-thumb-tack"></i>
-                        <a class="sidebar-link sidebar-title link-nav" href="{{ route('external-financing') }}">
-                            <svg class="stroke-icon">
-                                <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-message') }}"></use>
-                            </svg>
-                            <svg class="fill-icon">
-                                <use href="{{ asset('assets/svg/icon-sprite.svg#fill-message') }}"></use>
-                            </svg>
-                            <span class="">External Financing</span>
-                        </a>
-                    </li>
-                    <!-- <li class="sidebar-list">
-                        <i class="fa fa-thumb-tack"></i>
-                        <a class="sidebar-link sidebar-title" href="javascript:void(0)">
-                            <svg class="stroke-icon">
-                                <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-message') }}"></use>
-                            </svg>
-                            <svg class="fill-icon">
-                                <use href="{{ asset('assets/svg/icon-sprite.svg#fill-message') }}"></use>
-                            </svg>
-                            <span class="">External Financing</span>
-                        </a>
-                        <ul class="sidebar-submenu">
-                                <li><a href="{{ route('view-request-disbursings') }}">Request Disbursing</a></li>
-                                <li><a href="{{ route('domestic-financings') }}">Domestic Financing</a></li>
-                                <li><a href="{{ route('external-financing') }}">External Financing</a></li>
-                        </ul>
-                    </li> -->
-                    {{-- <li class="sidebar-list"><i class="fa fa-thumb-tack"></i>
-                        <a class="sidebar-link sidebar-title" href="{{ route('roles') }}">
-                            <svg class="stroke-icon">
-                                <use href="../assets/svg/icon-sprite.svg#stroke-widget"></use>
-                            </svg>
-                            <svg class="fill-icon">
-                                <use href="../assets/svg/icon-sprite.svg#fill-widget"></use>
-                            </svg>
-                            <span class="">Financing Listing</span>
-                        </a>
-                    </li> --}}
-                    @endcanany
-
-                    @can('view project monitoring')
-                        <li class="sidebar-main-title">
-                            <div><h6>Project Monitoring</h6></div>
-                        </li>
-                        <li class="sidebar-list">
-                            <i class="fa fa-thumb-tack"></i>
-                            <a class="sidebar-link sidebar-title link-nav" href="{{ route('m-e-plans') }}">
-                                <svg class="stroke-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-animation') }}"></use>
-                                </svg>
-                                <svg class="fill-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#fill-animation') }}"></use>
-                                </svg>
-                                <span class="">Project Monitoring</span>
-                            </a>
-                        </li>
-                        {{-- <li class="sidebar-list"><i class="fa fa-thumb-tack"></i>
-                            <a class="sidebar-link sidebar-title" href="{{ route('resource-lists') }}">
-                                <svg class="stroke-icon">
-                                    <use href="../assets/svg/icon-sprite.svg#stroke-widget"></use>
-                                </svg>
-                                <svg class="fill-icon">
-                                    <use href="../assets/svg/icon-sprite.svg#fill-widget"></use>
-                                </svg>
-                                <span class="">Resource Tracking</span>
-                            </a>
-                        </li> --}}
-
-                        <li class="sidebar-list">
-                            <i class="fa fa-thumb-tack"></i>
-                            <a class="sidebar-link sidebar-title link-nav" href="{{ route('resource-lists') }}">
-                                <svg class="stroke-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-animation') }}"></use>
-                                </svg>
-                                <svg class="fill-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#fill-animation') }}"></use>
-                                </svg>
-                                <span class="">Implementation Rep..</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-list">
-                            <i class="fa fa-thumb-tack"></i>
-                            @can('add monitoring')
-                            <a class="sidebar-link sidebar-title link-nav" href="{{ route('monitoring-form') }}">
-                                <svg class="stroke-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-animation') }}"></use>
-                                </svg>
-                                <svg class="fill-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#fill-animation') }}"></use>
-                                </svg>
-                                <span class="">Monitoring Form</span>
-                            </a>
-                            @endcan
-
-                        </li>
-                    @endcan
-
-                    @can('view project evaluation')
-                        <li class="sidebar-main-title">
-                            <div><h6>Project Evaluation</h6></div>
-                        </li>
-                        <li class="sidebar-list">
-                            <i class="fa fa-thumb-tack"></i>
-                            <a class="sidebar-link sidebar-title" href="{{ route('project-evaluation') }}">
-                                <svg class="stroke-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-builders') }}"></use>
-                                </svg>
-                                <svg class="fill-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#fill-builders') }}"></use>
-                                </svg>
-                                <span class="">Project Evaluation</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-list">
-                            <i class="fa fa-thumb-tack"></i>
-                            <a class="sidebar-link sidebar-title" href="{{ route('plan-evaluation') }}">
-                                <svg class="stroke-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-builders') }}"></use>
-                                </svg>
-                                <svg class="fill-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#fill-builders') }}"></use>
-                                </svg>
-                                <span class="">Plan Evaluation</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-list">
-                            <i class="fa fa-thumb-tack"></i>
-                            <a class="sidebar-link sidebar-title" href="#">
-                                <svg class="stroke-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-builders') }}"></use>
-                                </svg>
-                                <svg class="fill-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#fill-builders') }}"></use>
-                                </svg>
-                                <span class="">Org Evaluation</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-list">
-                            <i class="fa fa-thumb-tack"></i>
-                            <a class="sidebar-link sidebar-title" href="#">
-                                <svg class="stroke-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-builders') }}"></use>
-                                </svg>
-                                <svg class="fill-icon">
-                                    <use href="{{ asset('assets/svg/icon-sprite.svg#fill-builders') }}"></use>
-                                </svg>
-                                <span class="">Risks & Challenges</span>
-                            </a>
-                        </li>
-                    @endcan
 
                     @canany(['view user authentication', 'view ministry user', 'view institution user', 'view department user', 'view municipal user', 'view rd committee user', 'view role'])
                         <li class="sidebar-main-title">
@@ -748,10 +484,6 @@
         }
     });
 
-    .bg-active, .bg-active > a {
-        background-color: #56540B !important; /* Dark greenish-yellow for better visibility */
-        color: white; /* Ensures text is readable against a dark background */
-    }
 </script>
 @endpush
 

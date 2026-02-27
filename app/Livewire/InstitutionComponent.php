@@ -18,6 +18,7 @@ class InstitutionComponent extends Component
     public $delete_confirm = null;
 
     public $name, $ministry, $address, $code, $web_url, $institution_id, $type, $phone_number = null;
+    public $has_vote = false;
     public $vote_number;
 
     // ===== Assign Sectors Modal =====
@@ -32,25 +33,38 @@ class InstitutionComponent extends Component
 
     public function store()
     {
+
+        $this->code = "INST-" . rand(1000, 9999);
+
+
         $this->validate([
-            'name' => 'required',
-            'ministry' => 'required',
-            'address' => 'required|max:3000',
-            'code' => 'required',
-            'type' => 'required',
-            'phone_number' => 'nullable',
-            'vote_number' => 'required_if:type,VOTE|nullable',
+            'name'         => 'required|string|max:3000',
+            'address'      => 'required|string|max:3000',
+            'type'         => 'required|in:INSTITUTE,AGENCY,DIVISION',
+            'phone_number' => 'nullable|string|max:50',
+            'web_url'      => 'nullable|string|max:255',
+
+            // ministry required only when DIVISION
+            'ministry'     => 'required_if:type,DIVISION|nullable|exists:ministries,id',
+
+            // vote: required only if has_vote is true
+            'has_vote'     => 'boolean',
+            'vote_number'  => 'required_if:has_vote,1|nullable|string|max:100',
         ]);
 
+
         Institution::updateOrCreate(['id' => $this->institution_id], [
-            'name' => $this->name,
-            'ministry_id' => $this->ministry,
-            'address' => $this->address,
-            'vote_number' => $this->vote_number,
-            'code' => $this->code,
-            'web_url' => $this->web_url,
-            'type' => $this->type,
-            'phone_number' => $this->phone_number,
+            'name'        => $this->name,
+            'ministry_id' => $this->type === 'DIVISION' ? $this->ministry : null,
+            'address'     => $this->address,
+
+            // save vote_number only if has_vote checked
+            'vote_number' => $this->has_vote ? $this->vote_number : null,
+
+            'code'        => $this->code,
+            'web_url'     => $this->web_url,
+            'type'        => $this->type,
+            'phone_number'=> $this->phone_number,
         ]);
 
         $this->dispatch('swal:info', title: $this->institution_id ? 'Institution Updated.' : 'Institution Created');
@@ -58,6 +72,14 @@ class InstitutionComponent extends Component
         $this->resetField();
         $this->dispatch('closeModal'); // close institution modal
     }
+
+    public function updatedHasVote($value)
+    {
+        if (!$value) {
+            $this->vote_number = null;
+        }
+    }
+
 
     public function edit($institution_id)
     {
@@ -71,6 +93,7 @@ class InstitutionComponent extends Component
         $this->address = $institution->address;
         $this->code = $institution->code;
         $this->vote_number = $institution->vote_number;
+        $this->has_vote = !empty($institution->vote_number);
         $this->web_url = $institution->web_url;
         $this->type = $institution->type;
         $this->phone_number = $institution->phone_number;
@@ -89,8 +112,12 @@ class InstitutionComponent extends Component
 
     public function updatedType($value)
     {
-        if ($value !== 'VOTE') {
-            $this->vote_number = null;
+        // if ($value !== 'VOTE') {
+        //     $this->vote_number = null;
+        // }
+         // If not division, clear ministry selection
+        if ($value !== 'DIVISION') {
+            $this->ministry = null;
         }
     }
 
@@ -149,7 +176,7 @@ class InstitutionComponent extends Component
 
     private function resetField()
     {
-        $this->reset('name', 'ministry', 'web_url', 'code', 'vote_number', 'address', 'institution_id', 'update', 'type', 'phone_number');
+        $this->reset('name', 'ministry', 'web_url', 'code', 'vote_number', 'address', 'institution_id', 'update', 'type', 'phone_number', 'has_vote');
     }
 
     public function render()

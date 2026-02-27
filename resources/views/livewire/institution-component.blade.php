@@ -56,7 +56,7 @@
                             <th scope="col">Phone Number</th>
 
                             <!-- OPTIONAL: show assigned sectors -->
-                            <th scope="col">Sectors</th>
+                            <th scope="col">Sub Sectors</th>
 
                             <th scope="col" width="260">Actions</th>
                         </tr>
@@ -111,7 +111,7 @@
                                                 <li>
                                                     <a class="dropdown-item" href="#"
                                                         wire:click="openSectorModal({{ $institution->id }})">
-                                                        <i class="fa fa-plus me-2 text-success"></i> Sector
+                                                        <i class="fa fa-plus me-2 text-success"></i> Sub Sector
                                                     </a>
 
 
@@ -162,13 +162,18 @@
                             Update
                         @else
                             Add
-                        @endif Institution
+                        @endif Institution/Agencies/Division
                     </h2>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
                         aria-label="Close"></button>
                 </div>
 
-                <div class="modal-body" x-data="{ institutionType: @entangle('type') }">
+
+                <div class="modal-body"
+                        x-data="{
+                            institutionType: @entangle('type'),
+                            hasVote: @entangle('has_vote')
+                        }">
                     <div class="row">
                         <div class="mb-4 col-sm-6 col-md-6 col-lg-6">
                             <label for="name">Institution Name <span class="text-danger">*</span></label>
@@ -181,7 +186,7 @@
                         </div>
 
                         <div class="mb-4 col-sm-6 col-md-3 col-lg-3">
-                            <label for="code">Code <span class="text-danger">*</span></label>
+                            <label for="code">Code </label>
                             <input type="text" wire:model="code"
                                 class="form-control @error('code') is-invalid @enderror" id="code"
                                 placeholder="Enter institution Code">
@@ -200,15 +205,13 @@
                             @enderror
                         </div>
 
-                        <div class="mb-4 col-sm-6 col-md-6 col-lg-6">
+                       <div class="mb-4 col-sm-6 col-md-6 col-lg-6">
                             <label for="type">Institution Type <span class="text-danger">*</span></label>
-                            <select wire:model="type" class="form-select @error('type') is-invalid @enderror"
-                                id="type">
+                            <select wire:model.live="type" class="form-select @error('type') is-invalid @enderror" id="type">
                                 <option value="">--Choose--</option>
-                                <option value="VOTE">VOTE</option>
+                                <option value="INSTITUTE">INSTITUTE</option>
                                 <option value="AGENCY">AGENCY</option>
-                                <option value="LGA">LGA</option>
-                                <option value="CORPORATION">CORPORATION</option>
+                                <option value="DIVISION">DIVISION</option>
                             </select>
                             @error('type')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -216,20 +219,39 @@
                         </div>
 
                         <div class="mb-4 col-sm-6 col-md-6 col-lg-6">
+                            <label class="d-block">Vote Status</label>
+
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" id="has_vote" wire:model.live="has_vote">
+                                <label class="form-check-label fw-semibold" for="has_vote">
+                                    Has Vote?
+                                </label>
+                            </div>
+
+                            @error('has_vote')
+                                <div class="text-danger small mt-1">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-4 col-sm-6 col-md-6 col-lg-6">
                             <label for="vote_number">
-                                Vote Number <span class="text-danger" x-show="institutionType === 'VOTE'">*</span>
+                                Vote Number
+                                <span class="text-danger" x-show="hasVote">*</span>
                             </label>
 
                             <input type="text" id="vote_number" wire:model="vote_number"
                                 class="form-control @error('vote_number') is-invalid @enderror"
-                                placeholder="Enter Vote Number" :disabled="institutionType !== 'VOTE'"
-                                :class="{ 'bg-light': institutionType !== 'VOTE' }">
+                                placeholder="Enter Vote Number"
+                                :disabled="!hasVote"
+                                :readonly="!hasVote"
+                                :class="{ 'bg-light': !hasVote }">
+
                             @error('vote_number')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
 
-                            <small class="text-muted" x-show="institutionType !== 'VOTE'">
-                                Vote Number is applicable only for VOTE institutions.
+                            <small class="text-muted" x-show="!hasVote">
+                                Tick <b>Has Vote?</b> to enable Vote Number.
                             </small>
                         </div>
 
@@ -252,18 +274,30 @@
                             @enderror
                         </div>
 
-                        <div class="mb-4 col-sm-12 col-md-12 col-lg-12">
-                            <label for="ministry">Ministry <span class="text-danger">*</span></label>
-                            <select wire:model="ministry" class="form-select @error('ministry') is-invalid @enderror"
+                       <div class="mb-4 col-sm-12 col-md-12 col-lg-12" x-show="institutionType === 'DIVISION'">
+                            <label for="ministry">
+                                Department <span class="text-danger">*</span>
+                            </label>
+
+                            <select wire:model="ministry"
+                                class="form-select @error('ministry') is-invalid @enderror"
                                 id="ministry">
                                 <option value="">--Choose--</option>
-                                @foreach ($ministries as $ministry)
-                                    <option value="{{ $ministry->id }}">{{ $ministry->name }}</option>
+                                @foreach ($ministries as $m)
+                                    <option value="{{ $m->id }}">{{ $m->name }}</option>
                                 @endforeach
                             </select>
+
                             @error('ministry')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
+                        </div>
+
+                        {{-- helper message when not division --}}
+                        <div class="mb-2 col-12" x-show="institutionType !== 'DIVISION'">
+                            <small class="text-muted">
+                                Department is required only when Institution Type is <b>DIVISION</b>.
+                            </small>
                         </div>
 
                         <div class="modal-footer">
@@ -291,7 +325,7 @@
             <div class="modal-content">
 
                 <div class="modal-header" style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); border-radius: 8px 8px 0 0;">
-                    <h5 class="modal-title text-white">Assign Sectors to Institution</h5>
+                    <h5 class="modal-title text-white">Assign Sub Sectors to Institution</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
 
@@ -342,7 +376,7 @@
                         Close
                     </button>
                     <button class="btn btn-primary" type="button" wire:click="saveInstitutionSectors">
-                        Save Sectors
+                        Save Sub Sectors
                     </button>
                 </div>
 
